@@ -1,0 +1,23 @@
+{
+  "clipId": "hook-question",
+  "checkId": "hook-persona-reaction",
+  "mode": "verdict",
+  "status": "pass",
+  "source": "cache",
+  "elapsedMs": 7590,
+  "verdict": {
+    "stops_scroll": true,
+    "hook_archetype": "question",
+    "predicted_reaction": "The viewer pauses scrolling and focuses on the speaker's face, intrigued by the direct question.",
+    "why": "The direct eye contact and the text overlay asking 'Are you making this mistake?' immediately create curiosity and a personal connection."
+  },
+  "raw": {
+    "id": "34ed0f89-180f-46d6-82fe-e20550f18bc2",
+    "data": "\n\n{\n  \"stops_scroll\": true,\n  \"hook_archetype\": \"question\",\n  \"predicted_reaction\": \"The viewer pauses scrolling and focuses on the speaker's face, intrigued by the direct question.\",\n  \"why\": \"The direct eye contact and the text overlay asking 'Are you making this mistake?' immediately create curiosity and a personal connection.\"\n}",
+    "finish_reason": "stop",
+    "usage": {
+      "output_tokens": 81,
+      "input_tokens": 3353
+    }
+  }
+}

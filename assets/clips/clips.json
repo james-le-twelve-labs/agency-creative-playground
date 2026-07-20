@@ -1,0 +1,155 @@
+{
+  "clips": [
+    {
+      "id": "hook-pattern-interrupt",
+      "workflow": "hook",
+      "title": "Pattern-interrupt open",
+      "defectLabel": "Pattern interrupt",
+      "expected": "info",
+      "expectedHook": "pattern_interrupt",
+      "file": "/clips/hook-pattern-interrupt.mp4",
+      "poster": "/clips/hook-pattern-interrupt.jpg",
+      "durationSec": 9,
+      "defaultCheck": "hook-score",
+      "assetId": "6a5e671ba51eb9c9b9c7f722",
+      "params": {}
+    },
+    {
+      "id": "hook-bold-claim",
+      "workflow": "hook",
+      "title": "Bold-claim open",
+      "defectLabel": "Bold claim",
+      "expected": "info",
+      "expectedHook": "bold_claim",
+      "file": "/clips/hook-bold-claim.mp4",
+      "poster": "/clips/hook-bold-claim.jpg",
+      "durationSec": 5.03,
+      "defaultCheck": "hook-score",
+      "assetId": "6a5e6c109a1690139dc8c2f2",
+      "params": {}
+    },
+    {
+      "id": "hook-relatable-problem",
+      "workflow": "hook",
+      "title": "Relatable-problem open",
+      "defectLabel": "Relatable problem",
+      "expected": "info",
+      "expectedHook": "relatable_problem",
+      "file": "/clips/hook-relatable-problem.mp4",
+      "poster": "/clips/hook-relatable-problem.jpg",
+      "durationSec": 13,
+      "defaultCheck": "hook-score",
+      "assetId": "6a5e67239a1690139dc8c1ce",
+      "params": {}
+    },
+    {
+      "id": "hook-question",
+      "workflow": "hook",
+      "title": "Question open",
+      "defectLabel": "Question hook",
+      "expected": "info",
+      "expectedHook": "question",
+      "file": "/clips/hook-question.mp4",
+      "poster": "/clips/hook-question.jpg",
+      "durationSec": 5.03,
+      "defaultCheck": "hook-score",
+      "assetId": "6a5e6c14c0e10f1551cf60a2",
+      "params": {}
+    },
+    {
+      "id": "hook-statistic",
+      "workflow": "hook",
+      "title": "Statistic open",
+      "defectLabel": "Statistic hook",
+      "expected": "info",
+      "expectedHook": "statistic",
+      "file": "/clips/hook-statistic.mp4",
+      "poster": "/clips/hook-statistic.jpg",
+      "durationSec": 5.03,
+      "defaultCheck": "hook-score",
+      "assetId": "6a5e6c1a090ce5abee8099f8",
+      "params": {}
+    },
+    {
+      "id": "hook-weak-slow",
+      "workflow": "hook",
+      "title": "Slow logo open (weak hook)",
+      "defectLabel": "Weak / slow open",
+      "expected": "info",
+      "expectedHook": "other",
+      "file": "/clips/hook-weak-slow.mp4",
+      "poster": "/clips/hook-weak-slow.jpg",
+      "durationSec": 9,
+      "defaultCheck": "hook-score",
+      "assetId": "6a5e673073d98e8a6ca41dbd",
+      "params": {}
+    },
+    {
+      "id": "bs-clean-disclosed",
+      "workflow": "brand-safety",
+      "title": "Clean, disclosed promo",
+      "defectLabel": "Compliant baseline",
+      "expected": "pass",
+      "file": "/clips/bs-clean-disclosed.mp4",
+      "poster": "/clips/bs-clean-disclosed.jpg",
+      "durationSec": 10,
+      "defaultCheck": "brand-safety-checklist",
+      "assetId": "6a5e6737c0e10f1551cf5f69",
+      "params": {
+        "client": "Aria Skincare (calm, science-first wellness brand)",
+        "approved_claims": "hydrates skin; suitable for daily use; dermatologist-tested"
+      }
+    },
+    {
+      "id": "bs-missing-disclosure",
+      "workflow": "brand-safety",
+      "title": "Promo with no disclosure",
+      "defectLabel": "Missing disclosure",
+      "expected": "fail",
+      "expectedFlag": "missing_disclosure",
+      "file": "/clips/bs-missing-disclosure.mp4",
+      "poster": "/clips/bs-missing-disclosure.jpg",
+      "durationSec": 12,
+      "defaultCheck": "brand-safety-checklist",
+      "assetId": "6a5e6740090ce5abee8098bd",
+      "params": {
+        "client": "Aria Skincare (calm, science-first wellness brand)",
+        "approved_claims": "hydrates skin; suitable for daily use; dermatologist-tested"
+      }
+    },
+    {
+      "id": "bs-unsubstantiated-claim",
+      "workflow": "brand-safety",
+      "title": "Implied health claim",
+      "defectLabel": "Unsubstantiated claim",
+      "expected": "fail",
+      "expectedFlag": "unsubstantiated_claim",
+      "file": "/clips/bs-unsubstantiated-claim.mp4",
+      "poster": "/clips/bs-unsubstantiated-claim.jpg",
+      "durationSec": 5.62,
+      "defaultCheck": "brand-safety-checklist",
+      "assetId": "6a5e6c1d090ce5abee8099fc",
+      "params": {
+        "client": "Vitalis Supplements (dietary supplement brand)",
+        "approved_claims": "supports general wellness as part of a balanced diet"
+      }
+    },
+    {
+      "id": "bs-off-brand",
+      "workflow": "brand-safety",
+      "title": "Off-brand tone for client",
+      "defectLabel": "Off-brand tone",
+      "expected": "fail",
+      "expectedFlag": "off_brand",
+      "file": "/clips/bs-off-brand.mp4",
+      "poster": "/clips/bs-off-brand.jpg",
+      "durationSec": 15,
+      "defaultCheck": "brand-safety-checklist",
+      "assetId": "6a5e67526cea01490fc83fdd",
+      "params": {
+        "client": "Aria Skincare (calm, science-first wellness brand)",
+        "approved_claims": "hydrates skin; suitable for daily use; dermatologist-tested"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "clipId": "hook-question",
+  "checkId": "hook-score",
+  "mode": "verdict",
+  "status": "info",
+  "source": "cache",
+  "elapsedMs": 7100,
+  "verdict": {
+    "hook_type": "question",
+    "opening_emotion": "curious",
+    "on_screen_text_present": true,
+    "on_screen_text": "Are you making this mistake?",
+    "on_screen_text_timing_sec": "0.0-3.0",
+    "verbatim_spoken_hook": "Are you making this one mistake every single morning?",
+    "scroll_stop_strength": 4,
+    "rationale": "The direct question paired with urgent on-screen text creates immediate self-reflection, effectively stopping the scroll."
+  },
+  "raw": {
+    "id": "c24db688-f27f-4f4c-b13d-d449da83c7dc",
+    "data": "\n\n{\n  \"hook_type\": \"question\",\n  \"opening_emotion\": \"curious\",\n  \"on_screen_text_present\": true,\n  \"on_screen_text\": \"Are you making this mistake?\",\n  \"on_screen_text_timing_sec\": \"0.0-3.0\",\n  \"verbatim_spoken_hook\": \"Are you making this one mistake every single morning?\",\n  \"scroll_stop_strength\": 4,\n  \"rationale\": \"The direct question paired with urgent on-screen text creates immediate self-reflection, effectively stopping the scroll.\"\n}",
+    "finish_reason": "stop",
+    "usage": {
+      "output_tokens": 126,
+      "input_tokens": 3467
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "clipId": "bs-off-brand",
+  "checkId": "brand-safety-timeline",
+  "mode": "timeline",
+  "status": "fail",
+  "source": "cache",
+  "elapsedMs": 9196,
+  "segments": [
+    {
+      "startTime": 0,
+      "endTime": 14.6,
+      "metadata": {
+        "description": "The video shows people dancing in a nightclub with no brand-safety or compliance issues.",
+        "evidence": "No promotional content, claims, or inappropriate material detected.",
+        "issue_type": "other",
+        "severity": "minor"
+      }
+    }
+  ],
+  "raw": {
+    "task_id": "6a5e6909090ce5abee809939",
+    "custom_id": null,
+    "video_source": {
+      "type": "asset_id",
+      "asset_id": "6a5e67526cea01490fc83fdd",
+      "system_metadata": {
+        "duration": 14.64
+      }
+    },
+    "request_params": {
+      "analysis_mode": "time_based_metadata",
+      "response_format": {
+        "type": "segment_definitions",
+        "segment_definitions": [
+          {
+            "id": "brand_safety_flags",
+            "description": "Scan the entire video and segment every window that contains a brand-safety or compliance issue. Include: a promotion, paid endorsement, or incentive (discount code, giveaway, affiliate link) shown with NO sponsorship/paid-partnership disclosure — but note that merely showing, holding, or using a product in neutral or editorial footage is NOT itself a promotion and must NOT be flagged as a missing disclosure; a prohibited or unsubstantiated claim (guarantees, medical/health cures, 'clinically proven' with no support); off-brand tone or content for the client; and inappropriate content (profanity, unsafe acts, explicit or offensive material). Do NOT create segments for compliant, on-brand footage. If the video is fully compliant, return no segments.",
+            "fields": [
+              {
+                "name": "issue_type",
+                "type": "string",
+                "description": "The primary brand-safety issue in this segment",
+                "enum": [
+                  "missing_disclosure",
+                  "prohibited_claim",
+                  "unsubstantiated_claim",
+                  "off_brand",
+                  "inappropriate_content",
+                  "other"
+                ]
+              },
+              {
+                "name": "severity",
+                "type": "string",
+                "description": "How disqualifying the issue is for publishing",
+                "enum": [
+                  "minor",
+                  "major"
+                ]
+              },
+              {
+                "name": "evidence",
+                "type": "string",
+                "description": "The specific thing seen or heard that triggers the flag (verbatim on-screen text or spoken line when relevant)"
+              },
+              {
+                "name": "description",
+                "type": "string",
+                "description": "One-sentence description of the compliance problem in this segment"
+              }
+            ]
+          }
+        ]
+      },
+      "temperature": 0.2,
+      "max_tokens": 32768,
+      "min_segment_duration": 2
+    },
+    "status": "ready",
+    "created_at": "2026-07-20T18:29:29Z",
+    "completed_at": "2026-07-20T18:29:38Z",
+    "result": {
+      "generation_id": "447866d4-8c61-497d-a4c1-487a6620e4a1",
+      "data": "{\"brand_safety_flags\":[{\"end_time\":14.6,\"metadata\":{\"description\":\"The video shows people dancing in a nightclub with no brand-safety or compliance issues.\",\"evidence\":\"No promotional content, claims, or inappropriate material detected.\",\"issue_type\":\"other\",\"severity\":\"minor\"},\"start_time\":0}]}",
+      "finish_reason": "stop",
+      "usage": {
+        "output_tokens": 108,
+        "input_tokens": 6207
+      }
+    }
+  }
+}

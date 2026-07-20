@@ -1,0 +1,27 @@
+{
+  "clipId": "hook-weak-slow",
+  "checkId": "hook-score",
+  "mode": "verdict",
+  "status": "info",
+  "source": "cache",
+  "elapsedMs": 7092,
+  "verdict": {
+    "hook_type": "pattern_interrupt",
+    "opening_emotion": "curious",
+    "on_screen_text_present": false,
+    "on_screen_text": "",
+    "on_screen_text_timing_sec": "0.0-0.0",
+    "verbatim_spoken_hook": "",
+    "scroll_stop_strength": 3,
+    "rationale": "The hook uses a simple, clean visual of a hand interacting with a product, which may catch attention but lacks a strong narrative or emotional trigger to fully stop the scroll."
+  },
+  "raw": {
+    "id": "26012ddc-487c-4265-a515-bfc31f1fc26e",
+    "data": "\n\n{\n  \"hook_type\": \"pattern_interrupt\",\n  \"opening_emotion\": \"curious\",\n  \"on_screen_text_present\": false,\n  \"on_screen_text\": \"\",\n  \"on_screen_text_timing_sec\": \"0.0-0.0\",\n  \"verbatim_spoken_hook\": \"\",\n  \"scroll_stop_strength\": 3,\n  \"rationale\": \"The hook uses a simple, clean visual of a hand interacting with a product, which may catch attention but lacks a strong narrative or emotional trigger to fully stop the scroll.\"\n}",
+    "finish_reason": "stop",
+    "usage": {
+      "output_tokens": 125,
+      "input_tokens": 4570
+    }
+  }
+}

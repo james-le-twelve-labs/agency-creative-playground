@@ -1,0 +1,23 @@
+{
+  "clipId": "hook-bold-claim",
+  "checkId": "hook-persona-reaction",
+  "mode": "verdict",
+  "status": "pass",
+  "source": "cache",
+  "elapsedMs": 9529,
+  "verdict": {
+    "stops_scroll": true,
+    "hook_archetype": "bold_claim",
+    "predicted_reaction": "The viewer pauses scrolling, intrigued by the promise of a life-changing product.",
+    "why": "The bold claim in the text overlay combined with the creator's enthusiastic expression creates immediate curiosity."
+  },
+  "raw": {
+    "id": "946b8979-b029-4e36-b13a-24a2ed346a74",
+    "data": "\n\n{\n  \"stops_scroll\": true,\n  \"hook_archetype\": \"bold_claim\",\n  \"predicted_reaction\": \"The viewer pauses scrolling, intrigued by the promise of a life-changing product.\",\n  \"why\": \"The bold claim in the text overlay combined with the creator's enthusiastic expression creates immediate curiosity.\"\n}",
+    "finish_reason": "stop",
+    "usage": {
+      "output_tokens": 73,
+      "input_tokens": 3355
+    }
+  }
+}

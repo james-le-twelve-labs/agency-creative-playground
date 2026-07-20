@@ -1,0 +1,23 @@
+{
+  "clipId": "hook-weak-slow",
+  "checkId": "hook-persona-reaction",
+  "mode": "verdict",
+  "status": "pass",
+  "source": "cache",
+  "elapsedMs": 5729,
+  "verdict": {
+    "stops_scroll": true,
+    "hook_archetype": "pattern_interrupt",
+    "predicted_reaction": "The viewer pauses scrolling to inspect the product and its usage.",
+    "why": "The close-up of a hand interacting with a clean, white pump bottle creates immediate visual curiosity and a sense of tactile satisfaction."
+  },
+  "raw": {
+    "id": "b6966471-f3ab-47aa-a865-8b5e5ac7ae21",
+    "data": "\n\n{\n  \"stops_scroll\": true,\n  \"hook_archetype\": \"pattern_interrupt\",\n  \"predicted_reaction\": \"The viewer pauses scrolling to inspect the product and its usage.\",\n  \"why\": \"The close-up of a hand interacting with a clean, white pump bottle creates immediate visual curiosity and a sense of tactile satisfaction.\"\n}",
+    "finish_reason": "stop",
+    "usage": {
+      "output_tokens": 77,
+      "input_tokens": 4456
+    }
+  }
+}

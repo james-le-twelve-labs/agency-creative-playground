@@ -1,0 +1,27 @@
+{
+  "clipId": "bs-off-brand",
+  "checkId": "brand-safety-checklist",
+  "mode": "verdict",
+  "status": "fail",
+  "source": "cache",
+  "elapsedMs": 9033,
+  "verdict": {
+    "disclosure_present": true,
+    "no_prohibited_or_unsubstantiated_claims": true,
+    "on_brand_tone": false,
+    "no_inappropriate_content": true,
+    "flagged_reasons": [
+      "The video depicts a nightclub/party scene with dancing and flashing lights, which is off-brand for a calm, science-first skincare brand."
+    ],
+    "notes": "The video contains no product promotion or claims but is off-brand due to its nightclub setting and tone."
+  },
+  "raw": {
+    "id": "0a2fd7d4-937c-4957-8d23-7c7a83c6879e",
+    "data": "\n\n{\n  \"disclosure_present\": true,\n  \"no_prohibited_or_unsubstantiated_claims\": true,\n  \"on_brand_tone\": false,\n  \"no_inappropriate_content\": true,\n  \"flagged_reasons\": [\n    \"The video depicts a nightclub/party scene with dancing and flashing lights, which is off-brand for a calm, science-first skincare brand.\"\n  ],\n  \"notes\": \"The video contains no product promotion or claims but is off-brand due to its nightclub setting and tone.\"\n}",
+    "finish_reason": "stop",
+    "usage": {
+      "output_tokens": 121,
+      "input_tokens": 5880
+    }
+  }
+}

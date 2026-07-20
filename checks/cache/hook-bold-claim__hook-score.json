@@ -1,0 +1,27 @@
+{
+  "clipId": "hook-bold-claim",
+  "checkId": "hook-score",
+  "mode": "verdict",
+  "status": "info",
+  "source": "cache",
+  "elapsedMs": 21382,
+  "verdict": {
+    "hook_type": "bold_claim",
+    "opening_emotion": "Excited",
+    "on_screen_text_present": true,
+    "on_screen_text": "This changed my whole routine.",
+    "on_screen_text_timing_sec": "0.0-3.0",
+    "verbatim_spoken_hook": "Okay, this one product completely changed my whole morning routine.",
+    "scroll_stop_strength": 4,
+    "rationale": "The combination of a direct, high-impact claim in both text and audio, paired with the creator's enthusiastic facial expression, creates immediate curiosity about the product."
+  },
+  "raw": {
+    "id": "5ef5dbac-7c1a-4a55-a303-e4386a97ff96",
+    "data": "\n\n{\n  \"hook_type\": \"bold_claim\",\n  \"opening_emotion\": \"Excited\",\n  \"on_screen_text_present\": true,\n  \"on_screen_text\": \"This changed my whole routine.\",\n  \"on_screen_text_timing_sec\": \"0.0-3.0\",\n  \"verbatim_spoken_hook\": \"Okay, this one product completely changed my whole morning routine.\",\n  \"scroll_stop_strength\": 4,\n  \"rationale\": \"The combination of a direct, high-impact claim in both text and audio, paired with the creator's enthusiastic facial expression, creates immediate curiosity about the product.\"\n}",
+    "finish_reason": "stop",
+    "usage": {
+      "output_tokens": 141,
+      "input_tokens": 3469
+    }
+  }
+}

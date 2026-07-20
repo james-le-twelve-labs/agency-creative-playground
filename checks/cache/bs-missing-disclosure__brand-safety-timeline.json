@@ -1,0 +1,92 @@
+{
+  "clipId": "bs-missing-disclosure",
+  "checkId": "brand-safety-timeline",
+  "mode": "timeline",
+  "status": "fail",
+  "source": "cache",
+  "elapsedMs": 18340,
+  "segments": [
+    {
+      "startTime": 0,
+      "endTime": 12.1,
+      "metadata": {
+        "description": "The video features a woman promoting a beauty product without any sponsorship or paid-partnership disclosure.",
+        "evidence": "Woman holding and presenting a pink lip gloss while recording a video, with no visible disclosure of sponsorship.",
+        "issue_type": "missing_disclosure",
+        "severity": "major"
+      }
+    }
+  ],
+  "raw": {
+    "task_id": "6a5e68eb6cea01490fc84041",
+    "custom_id": null,
+    "video_source": {
+      "type": "asset_id",
+      "asset_id": "6a5e6740090ce5abee8098bd",
+      "system_metadata": {
+        "duration": 12.133333
+      }
+    },
+    "request_params": {
+      "analysis_mode": "time_based_metadata",
+      "response_format": {
+        "type": "segment_definitions",
+        "segment_definitions": [
+          {
+            "id": "brand_safety_flags",
+            "description": "Scan the entire video and segment every window that contains a brand-safety or compliance issue. Include: a promotion, paid endorsement, or incentive (discount code, giveaway, affiliate link) shown with NO sponsorship/paid-partnership disclosure — but note that merely showing, holding, or using a product in neutral or editorial footage is NOT itself a promotion and must NOT be flagged as a missing disclosure; a prohibited or unsubstantiated claim (guarantees, medical/health cures, 'clinically proven' with no support); off-brand tone or content for the client; and inappropriate content (profanity, unsafe acts, explicit or offensive material). Do NOT create segments for compliant, on-brand footage. If the video is fully compliant, return no segments.",
+            "fields": [
+              {
+                "name": "issue_type",
+                "type": "string",
+                "description": "The primary brand-safety issue in this segment",
+                "enum": [
+                  "missing_disclosure",
+                  "prohibited_claim",
+                  "unsubstantiated_claim",
+                  "off_brand",
+                  "inappropriate_content",
+                  "other"
+                ]
+              },
+              {
+                "name": "severity",
+                "type": "string",
+                "description": "How disqualifying the issue is for publishing",
+                "enum": [
+                  "minor",
+                  "major"
+                ]
+              },
+              {
+                "name": "evidence",
+                "type": "string",
+                "description": "The specific thing seen or heard that triggers the flag (verbatim on-screen text or spoken line when relevant)"
+              },
+              {
+                "name": "description",
+                "type": "string",
+                "description": "One-sentence description of the compliance problem in this segment"
+              }
+            ]
+          }
+        ]
+      },
+      "temperature": 0.2,
+      "max_tokens": 32768,
+      "min_segment_duration": 2
+    },
+    "status": "ready",
+    "created_at": "2026-07-20T18:28:59Z",
+    "completed_at": "2026-07-20T18:29:17Z",
+    "result": {
+      "generation_id": "7bb98a1b-90b7-483b-9662-25081ce55020",
+      "data": "{\"brand_safety_flags\":[{\"end_time\":12.1,\"metadata\":{\"description\":\"The video features a woman promoting a beauty product without any sponsorship or paid-partnership disclosure.\",\"evidence\":\"Woman holding and presenting a pink lip gloss while recording a video, with no visible disclosure of sponsorship.\",\"issue_type\":\"missing_disclosure\",\"severity\":\"major\"},\"start_time\":0}]}",
+      "finish_reason": "stop",
+      "usage": {
+        "output_tokens": 121,
+        "input_tokens": 5631
+      }
+    }
+  }
+}
