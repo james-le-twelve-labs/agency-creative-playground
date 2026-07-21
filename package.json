@@ -1,16 +1,14 @@
 {
-  "name": "pegasus-qc-playground",
+  "name": "agency-creative-playground",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "fetch-stock": "node scripts/fetch-stock.mjs",
-    "upload-assets": "node scripts/upload-assets.mjs",
-    "prerun-checks": "node scripts/prerun-checks.mjs"
+    "fetch-stock": "node scripts/fetch-stock.mjs"
   },
   "dependencies": {
     "@twelvelabs-io/react": "file:vendor/twelvelabs-io-react-0.23.0.tgz",

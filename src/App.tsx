@@ -1,169 +1,140 @@
 import { useMemo, useState } from "react"
-import {
-  Banner,
-  BannerContent,
-  BannerIcon,
-  Button,
-  PlayFilledIcon,
-  Spinner,
-  Text,
-  TwelveLabsLogo,
-} from "@twelvelabs-io/react"
-import { ClipGallery } from "./components/ClipGallery"
-import { CheckSelector } from "./components/CheckSelector"
-import { CheckContext } from "./components/CheckContext"
+import { Chip, Text, TwelveLabsLogo } from "@twelvelabs-io/react"
 import { ModeToggle } from "./components/ModeToggle"
-import { PlayerWithTimeline } from "./components/PlayerWithTimeline"
-import { StepLabel } from "./components/StepLabel"
-import { VerdictCard } from "./components/VerdictCard"
-import { CodePanel } from "./components/CodePanel"
-import { clipsForWorkflow, checksForWorkflow, getCheck, getClip, workflows } from "./data/catalog"
-import { runQc } from "./lib/api"
+import { LibraryRail } from "./components/LibraryRail"
+import { FocusedClipPlayer, type Flag } from "./components/FocusedClipPlayer"
+import { ChatThread } from "./components/ChatThread"
+import { ConnectMcpPanel } from "./components/ConnectMcpPanel"
+import { clipsByWorkflow, getClip, workflows } from "./data/library"
+import { bsConversation, conversationFor } from "./data/conversations"
 import { track } from "./lib/analytics"
-import type { QcResult, Workflow } from "./lib/types"
+import type { Turn, Workflow } from "./lib/types"
+
+const defaultFocus = (w: Workflow): string | undefined => clipsByWorkflow(w)[0]?.id
 
 export default function App() {
   const [workflow, setWorkflow] = useState<Workflow>(workflows[0].id)
-  const [clipId, setClipId] = useState(clipsForWorkflow(workflows[0].id)[0].id)
-  const [checkId, setCheckId] = useState(clipsForWorkflow(workflows[0].id)[0].defaultCheck)
-  const [result, setResult] = useState<QcResult | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  // How many turns of the current conversation are revealed (starts with the
+  // first user+Jockey exchange shown).
+  const [shown, setShown] = useState(2)
+  const [focusedClipId, setFocusedClipId] = useState<string | undefined>(defaultFocus(workflows[0].id))
+  const [seekTo, setSeekTo] = useState<number | undefined>(undefined)
+  const [seekNonce, setSeekNonce] = useState(0)
 
-  const galleryClips = useMemo(() => clipsForWorkflow(workflow), [workflow])
-  const modeChecks = useMemo(() => checksForWorkflow(workflow), [workflow])
-  const clip = getClip(clipId)
-  const check = getCheck(checkId)
+  const conversation = useMemo(() => conversationFor(workflow), [workflow])
+  const visibleTurns = conversation.turns.slice(0, shown)
+  const nextTurn: Turn | undefined = conversation.turns[shown]
+  const focusedClip = focusedClipId ? getClip(focusedClipId) : undefined
+
+  const flags = useMemo<Flag[]>(() => {
+    if (workflow !== "brand-safety" || !focusedClipId) return []
+    const sweep = bsConversation.turns.find(
+      (t): t is Extract<Turn, { role: "jockey" }> => t.role === "jockey" && t.kind === "sweep",
+    )
+    const review = sweep?.reviews?.find((r) => r.clipId === focusedClipId)
+    if (!review) return []
+    return review.issues.map((i) => ({
+      start: i.startSec,
+      end: i.endSec,
+      label: i.issueType.replace(/_/g, " "),
+      severity: i.severity,
+    }))
+  }, [workflow, focusedClipId])
 
   const selectWorkflow = (next: Workflow) => {
     if (next === workflow) return
-    const first = clipsForWorkflow(next)[0]
     setWorkflow(next)
-    setClipId(first.id)
-    setCheckId(first.defaultCheck)
-    setResult(null)
-    setError(null)
+    setShown(2)
+    setFocusedClipId(defaultFocus(next))
+    setSeekTo(undefined)
     track("toggle_mode", { mode: next })
   }
 
-  const selectClip = (id: string) => {
-    setClipId(id)
-    setCheckId(getClip(id).defaultCheck)
-    setResult(null)
-    setError(null)
+  const focusClip = (clipId: string) => {
+    setFocusedClipId(clipId)
+    track("focus_clip", { clip: clipId })
   }
 
-  const selectCheck = (id: string) => {
-    setCheckId(id)
-    setResult(null)
-    setError(null)
+  const cite = (clipId: string, start: number) => {
+    setFocusedClipId(clipId)
+    setSeekTo(start)
+    setSeekNonce((n) => n + 1)
+    track("play_citation", { clip: clipId, start: String(start) })
   }
 
-  const run = async () => {
-    setLoading(true)
-    setError(null)
-    setResult(null)
-    track("run_qc", { clip: clipId, check: checkId, mode: workflow })
-    try {
-      setResult(await runQc(clipId, checkId, check.mode))
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
-    } finally {
-      setLoading(false)
-    }
+  const advance = () => {
+    setShown((s) => Math.min(s + 2, conversation.turns.length))
+    track("advance_turn", { mode: workflow })
   }
 
   return (
     <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-6 px-4 py-6">
       <header className="flex items-center justify-between">
         <TwelveLabsLogo className="h-6" />
-        <Text variant="mono-paragraph-small" className="text-foreground-subtle">
-          Agency Creative Playground
-        </Text>
+        <div className="flex items-center gap-2">
+          <Chip size="sm" variant="gray-outline" mono>
+            Jockey MCP
+          </Chip>
+          <Text variant="mono-paragraph-small" className="text-foreground-subtle">
+            Agency Creative Playground
+          </Text>
+        </div>
       </header>
 
       <div className="flex flex-col gap-2">
         <Text variant="display-small" as="h1">
-          Score and screen every client's creative — automatically
+          Score and screen every client's creative — just by asking
         </Text>
-        <Text variant="paragraph-large" className="max-w-2xl text-foreground-subtle">
-          One tool across your whole client roster. Pick a clip, run a check, and get a structured
-          result from TwelveLabs Pegasus in seconds — a hook score in <strong>Hook Scoring</strong>,
-          a pass/fail brand-safety verdict in <strong>Brand Safety</strong>. Then steal the exact API
-          call behind it.
+        <Text variant="paragraph-large" className="max-w-3xl text-foreground-subtle">
+          Connect <strong>Jockey MCP</strong> to the assistant you already use, point it at your
+          whole client roster, and ask. Jockey reasons across the entire library and answers with the
+          exact clips and moments — hook scores in <strong>Hook Scoring</strong>, pre-publish
+          brand-safety verdicts in <strong>Brand Safety</strong>. No code, no per-clip API calls.
         </Text>
       </div>
 
-      <ModeToggle value={workflow} onChange={selectWorkflow} disabled={loading} />
+      <ModeToggle value={workflow} onChange={selectWorkflow} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <aside className="lg:col-span-4">
-          <ClipGallery clips={galleryClips} selectedClipId={clipId} onSelect={selectClip} />
+        <aside className="flex flex-col gap-5 lg:col-span-5">
+          <FocusedClipPlayer clip={focusedClip} flags={flags} seekTo={seekTo} seekNonce={seekNonce} />
+          <LibraryRail activeClipId={focusedClipId} onFocus={focusClip} />
         </aside>
 
-        <main className="flex flex-col gap-5 lg:col-span-8">
-          <PlayerWithTimeline
-            clip={clip}
-            check={check}
-            segments={result?.mode === "timeline" ? (result.segments ?? []) : null}
-          />
+        <main className="flex flex-col gap-4 lg:col-span-7">
+          <ChatThread turns={visibleTurns} onCite={cite} />
 
-          <div className="flex flex-col gap-2">
-            <StepLabel n={2} title="Choose a check, then run it" />
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
-              <div className="flex flex-1 flex-col gap-1">
-                <Text variant="mono-paragraph-small" className="text-foreground-subtle">
-                  Check
-                </Text>
-                <CheckSelector
-                  checks={modeChecks}
-                  value={checkId}
-                  onChange={selectCheck}
-                  disabled={loading}
-                />
-              </div>
-              <Button size="lg" onClick={run} disabled={loading} className="w-full sm:w-40">
-                {loading ? <Spinner size="sm" /> : <PlayFilledIcon />}
-                {loading ? "Running…" : "Run check"}
-              </Button>
+          {nextTurn && nextTurn.role === "user" ? (
+            <button
+              type="button"
+              onClick={advance}
+              className="self-end rounded-tlds-3 border border-border-secondary bg-surface-secondary px-3 py-2 text-right transition-colors hover:bg-surface-body"
+            >
+              <Text variant="mono-paragraph-small" className="text-foreground-subtle">
+                Suggested follow-up →
+              </Text>
+              <Text variant="paragraph-small" className="block max-w-md">
+                {nextTurn.text}
+              </Text>
+            </button>
+          ) : (
+            <div className="self-end rounded-tlds-3 border border-border-secondary px-3 py-2">
+              <Text variant="paragraph-small" className="text-foreground-subtle">
+                End of the sample conversation — connect Jockey MCP below to ask your own library.
+              </Text>
             </div>
-          </div>
+          )}
 
-          <div className="flex flex-col gap-2">
-            <StepLabel n={3} title="Read the result" />
-            <CheckContext clip={clip} check={check} />
-
-            {error && (
-              <Banner variant="warning">
-                <BannerIcon />
-                <BannerContent>{error}</BannerContent>
-              </Banner>
-            )}
-
-            {!result && !loading && !error && (
-              <Banner variant="pegasus">
-                <BannerIcon />
-                <BannerContent>
-                  Hit <strong>Run check</strong> for a structured result here. Hook Scoring returns a
-                  scored JSON verdict; Brand Safety returns a pass/fail checklist, or clickable
-                  timestamped flags in the timeline check.
-                </BannerContent>
-              </Banner>
-            )}
-
-            {result && <VerdictCard check={check} result={result} />}
-          </div>
-
-          <CodePanel check={check} clip={clip} />
+          <ConnectMcpPanel />
         </main>
       </div>
 
-      <footer className="mt-auto flex items-center justify-between border-t border-border-secondary pt-4">
+      <footer className="mt-auto flex flex-col gap-1 border-t border-border-secondary pt-4 sm:flex-row sm:items-center sm:justify-between">
         <Text variant="paragraph-small" className="text-foreground-subtle">
-          Built on TwelveLabs Pegasus 1.5 — prompt-based analyze + time-based metadata.
+          Powered by Jockey MCP (TwelveLabs) — real grounded answers over a 20-clip mock library.
         </Text>
         <Text variant="paragraph-small" className="text-foreground-subtle">
-          Sample creative only — illustrative, not client work.
+          Sample creative only — fictional clients, illustrative, not client work.
         </Text>
       </footer>
     </div>

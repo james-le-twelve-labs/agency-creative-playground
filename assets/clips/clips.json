@@ -1,8 +1,36 @@
 {
+  "accounts": [
+    {
+      "id": "aria",
+      "client": "Aria Skincare (calm, science-first wellness brand)",
+      "approved_claims": "hydrates skin; suitable for daily use; dermatologist-tested"
+    },
+    {
+      "id": "vitalis",
+      "client": "Vitalis Supplements (dietary supplement brand)",
+      "approved_claims": "supports general wellness as part of a balanced diet"
+    },
+    {
+      "id": "volt",
+      "client": "Volt Energy (high-energy sports & energy-drink brand)",
+      "approved_claims": "provides an energy boost; contains caffeine; supports an active lifestyle"
+    },
+    {
+      "id": "nimbus",
+      "client": "Nimbus (playful mobile puzzle-game studio)",
+      "approved_claims": "free to download; fun for all ages; optional in-app purchases"
+    },
+    {
+      "id": "maison",
+      "client": "Maison (bold streetwear & fashion label)",
+      "approved_claims": "new seasonal collection; limited-edition drop; ships worldwide"
+    }
+  ],
   "clips": [
     {
       "id": "hook-pattern-interrupt",
       "workflow": "hook",
+      "client": "Nimbus (playful mobile puzzle-game studio)",
       "title": "Pattern-interrupt open",
       "defectLabel": "Pattern interrupt",
       "expected": "info",
@@ -17,6 +45,7 @@
     {
       "id": "hook-bold-claim",
       "workflow": "hook",
+      "client": "Aria Skincare (calm, science-first wellness brand)",
       "title": "Bold-claim open",
       "defectLabel": "Bold claim",
       "expected": "info",
@@ -31,6 +60,7 @@
     {
       "id": "hook-relatable-problem",
       "workflow": "hook",
+      "client": "Aria Skincare (calm, science-first wellness brand)",
       "title": "Relatable-problem open",
       "defectLabel": "Relatable problem",
       "expected": "info",
@@ -45,6 +75,7 @@
     {
       "id": "hook-question",
       "workflow": "hook",
+      "client": "Vitalis Supplements (dietary supplement brand)",
       "title": "Question open",
       "defectLabel": "Question hook",
       "expected": "info",
@@ -59,6 +90,7 @@
     {
       "id": "hook-statistic",
       "workflow": "hook",
+      "client": "Aria Skincare (calm, science-first wellness brand)",
       "title": "Statistic open",
       "defectLabel": "Statistic hook",
       "expected": "info",
@@ -73,6 +105,7 @@
     {
       "id": "hook-weak-slow",
       "workflow": "hook",
+      "client": "Aria Skincare (calm, science-first wellness brand)",
       "title": "Slow logo open (weak hook)",
       "defectLabel": "Weak / slow open",
       "expected": "info",
@@ -85,8 +118,99 @@
       "params": {}
     },
     {
+      "id": "hook-beauty-testimonial",
+      "workflow": "hook",
+      "client": "Aria Skincare (calm, science-first wellness brand)",
+      "title": "Smiling piece-to-camera",
+      "defectLabel": "Testimonial / other",
+      "expected": "info",
+      "expectedHook": "other",
+      "file": "/clips/hook-beauty-testimonial.mp4",
+      "poster": "/clips/hook-beauty-testimonial.jpg",
+      "durationSec": 11,
+      "defaultCheck": "hook-score",
+      "assetId": null,
+      "params": {}
+    },
+    {
+      "id": "hook-volt-energy",
+      "workflow": "hook",
+      "client": "Volt Energy (high-energy sports & energy-drink brand)",
+      "title": "High-energy action open",
+      "defectLabel": "High-energy open",
+      "expected": "info",
+      "expectedHook": "pattern_interrupt",
+      "file": "/clips/hook-volt-energy.mp4",
+      "poster": "/clips/hook-volt-energy.jpg",
+      "durationSec": 9,
+      "defaultCheck": "hook-score",
+      "assetId": null,
+      "params": {}
+    },
+    {
+      "id": "hook-volt-tired",
+      "workflow": "hook",
+      "client": "Volt Energy (high-energy sports & energy-drink brand)",
+      "title": "Relatable-problem open (low energy)",
+      "defectLabel": "Relatable problem",
+      "expected": "info",
+      "expectedHook": "relatable_problem",
+      "file": "/clips/hook-volt-tired.mp4",
+      "poster": "/clips/hook-volt-tired.jpg",
+      "durationSec": 14,
+      "defaultCheck": "hook-score",
+      "assetId": null,
+      "params": {}
+    },
+    {
+      "id": "hook-fitness-testimonial",
+      "workflow": "hook",
+      "client": "Volt Energy (high-energy sports & energy-drink brand)",
+      "title": "Testimonial open (post-workout)",
+      "defectLabel": "Testimonial",
+      "expected": "info",
+      "expectedHook": "testimonial",
+      "file": "/clips/hook-fitness-testimonial.mp4",
+      "poster": "/clips/hook-fitness-testimonial.jpg",
+      "durationSec": 13,
+      "defaultCheck": "hook-score",
+      "assetId": null,
+      "params": {}
+    },
+    {
+      "id": "hook-nimbus-surprise",
+      "workflow": "hook",
+      "client": "Nimbus (playful mobile puzzle-game studio)",
+      "title": "Surprise-reaction open",
+      "defectLabel": "Pattern interrupt",
+      "expected": "info",
+      "expectedHook": "pattern_interrupt",
+      "file": "/clips/hook-nimbus-surprise.mp4",
+      "poster": "/clips/hook-nimbus-surprise.jpg",
+      "durationSec": 15,
+      "defaultCheck": "hook-score",
+      "assetId": null,
+      "params": {}
+    },
+    {
+      "id": "hook-maison-street",
+      "workflow": "hook",
+      "client": "Maison (bold streetwear & fashion label)",
+      "title": "Bold style open",
+      "defectLabel": "Bold / style open",
+      "expected": "info",
+      "expectedHook": "bold_claim",
+      "file": "/clips/hook-maison-street.mp4",
+      "poster": "/clips/hook-maison-street.jpg",
+      "durationSec": 4,
+      "defaultCheck": "hook-score",
+      "assetId": null,
+      "params": {}
+    },
+    {
       "id": "bs-clean-disclosed",
       "workflow": "brand-safety",
+      "client": "Aria Skincare (calm, science-first wellness brand)",
       "title": "Clean, disclosed promo",
       "defectLabel": "Compliant baseline",
       "expected": "pass",
@@ -103,6 +227,7 @@
     {
       "id": "bs-missing-disclosure",
       "workflow": "brand-safety",
+      "client": "Aria Skincare (calm, science-first wellness brand)",
       "title": "Promo with no disclosure",
       "defectLabel": "Missing disclosure",
       "expected": "fail",
@@ -120,6 +245,7 @@
     {
       "id": "bs-unsubstantiated-claim",
       "workflow": "brand-safety",
+      "client": "Vitalis Supplements (dietary supplement brand)",
       "title": "Implied health claim",
       "defectLabel": "Unsubstantiated claim",
       "expected": "fail",
@@ -137,6 +263,7 @@
     {
       "id": "bs-off-brand",
       "workflow": "brand-safety",
+      "client": "Aria Skincare (calm, science-first wellness brand)",
       "title": "Off-brand tone for client",
       "defectLabel": "Off-brand tone",
       "expected": "fail",
@@ -149,6 +276,75 @@
       "params": {
         "client": "Aria Skincare (calm, science-first wellness brand)",
         "approved_claims": "hydrates skin; suitable for daily use; dermatologist-tested"
+      }
+    },
+    {
+      "id": "bs-vitalis-clean",
+      "workflow": "brand-safety",
+      "client": "Vitalis Supplements (dietary supplement brand)",
+      "title": "Clean supplement routine",
+      "defectLabel": "Compliant baseline",
+      "expected": "pass",
+      "file": "/clips/bs-vitalis-clean.mp4",
+      "poster": "/clips/bs-vitalis-clean.jpg",
+      "durationSec": 11,
+      "defaultCheck": "brand-safety-checklist",
+      "assetId": null,
+      "params": {
+        "client": "Vitalis Supplements (dietary supplement brand)",
+        "approved_claims": "supports general wellness as part of a balanced diet"
+      }
+    },
+    {
+      "id": "bs-volt-missing-disclosure",
+      "workflow": "brand-safety",
+      "client": "Volt Energy (high-energy sports & energy-drink brand)",
+      "title": "Active-lifestyle promo (compliant)",
+      "defectLabel": "Compliant baseline",
+      "expected": "pass",
+      "file": "/clips/bs-volt-missing-disclosure.mp4",
+      "poster": "/clips/bs-volt-missing-disclosure.jpg",
+      "durationSec": 10,
+      "defaultCheck": "brand-safety-checklist",
+      "assetId": null,
+      "params": {
+        "client": "Volt Energy (high-energy sports & energy-drink brand)",
+        "approved_claims": "provides an energy boost; contains caffeine; supports an active lifestyle"
+      }
+    },
+    {
+      "id": "bs-nimbus-clean",
+      "workflow": "brand-safety",
+      "client": "Nimbus (playful mobile puzzle-game studio)",
+      "title": "Clean gameplay promo",
+      "defectLabel": "Compliant baseline",
+      "expected": "pass",
+      "file": "/clips/bs-nimbus-clean.mp4",
+      "poster": "/clips/bs-nimbus-clean.jpg",
+      "durationSec": 19,
+      "defaultCheck": "brand-safety-checklist",
+      "assetId": null,
+      "params": {
+        "client": "Nimbus (playful mobile puzzle-game studio)",
+        "approved_claims": "free to download; fun for all ages; optional in-app purchases"
+      }
+    },
+    {
+      "id": "bs-maison-risky",
+      "workflow": "brand-safety",
+      "client": "Maison (bold streetwear & fashion label)",
+      "title": "Risky / unsafe stunt",
+      "defectLabel": "Inappropriate content",
+      "expected": "fail",
+      "expectedFlag": "inappropriate_content",
+      "file": "/clips/bs-maison-risky.mp4",
+      "poster": "/clips/bs-maison-risky.jpg",
+      "durationSec": 7,
+      "defaultCheck": "brand-safety-checklist",
+      "assetId": null,
+      "params": {
+        "client": "Maison (bold streetwear & fashion label)",
+        "approved_claims": "new seasonal collection; limited-edition drop; ships worldwide"
       }
     }
   ]

@@ -1,0 +1,32 @@
+{
+  "run": "search-examples",
+  "tool": "jockey_search",
+  "mode": "retrieval (ranked hits, no synthesized answer)",
+  "knowledge_store_id": "ks_019f8639-77e0-76b0-aa7d-32fd2415b2ba",
+  "captured_at": "2026-07-21",
+  "note": "Real jockey_search ranked hits (group_by=item). Demonstrates the cheap retrieval path the blogs reference — natural-language 'find' across the library, returning item_ids + matched time windows + transcription snippets. item_id → clip_id via knowledge-store.json.",
+  "searches": [
+    {
+      "query": "hooks that open with a bold spoken claim, a direct question, or a surprising on-screen statistic in the first two seconds",
+      "hits": [
+        {"rank": 1, "clip_id": "hook-statistic", "item_id": "ksi_019f8646-d59f-7e01-a14a-4eb457f539c8", "start_sec": 0, "end_sec": 5, "modalities": ["audio", "visual"], "transcription": "people get their skincare order completely wrong."},
+        {"rank": 2, "clip_id": "hook-question", "item_id": "ksi_019f8646-d589-7bc2-a521-95b43cbe2db4", "start_sec": 0, "end_sec": 5, "modalities": ["audio", "visual"], "transcription": "one mistake every single morning?"},
+        {"rank": 3, "clip_id": "bs-missing-disclosure", "item_id": "ksi_019f8646-d566-72c1-9d4c-f2ed0c585377", "start_sec": 0, "end_sec": 12.1, "modalities": ["visual"], "transcription": null},
+        {"rank": 4, "clip_id": "hook-pattern-interrupt", "item_id": "ksi_019f8646-d731-7fa2-b21c-367970446fda", "start_sec": 0, "end_sec": 9.2, "modalities": ["audio", "visual"], "transcription": null},
+        {"rank": 5, "clip_id": "hook-nimbus-surprise", "item_id": "ksi_019f8646-d584-7870-a9f6-f915d1f1ded5", "start_sec": 0, "end_sec": 7.6, "modalities": ["visual"], "transcription": null},
+        {"rank": 6, "clip_id": "hook-beauty-testimonial", "item_id": "ksi_019f8646-d566-7763-bb66-c1ccff411fa6", "start_sec": 0, "end_sec": 10.9, "modalities": ["visual"], "transcription": null}
+      ]
+    },
+    {
+      "query": "a creator promoting or recommending a product directly to camera, or a dangerous or unsafe stunt",
+      "hits": [
+        {"rank": 1, "clip_id": "hook-statistic", "item_id": "ksi_019f8646-d59f-7e01-a14a-4eb457f539c8", "start_sec": 0, "end_sec": 5, "modalities": ["audio", "visual"], "transcription": "people get their skincare order completely wrong."},
+        {"rank": 2, "clip_id": "hook-question", "item_id": "ksi_019f8646-d589-7bc2-a521-95b43cbe2db4", "start_sec": 0, "end_sec": 5, "modalities": ["audio", "visual"], "transcription": "one mistake every single morning?"},
+        {"rank": 3, "clip_id": "bs-missing-disclosure", "item_id": "ksi_019f8646-d566-72c1-9d4c-f2ed0c585377", "start_sec": 0, "end_sec": 12.1, "modalities": ["visual"], "transcription": null},
+        {"rank": 4, "clip_id": "bs-unsubstantiated-claim", "item_id": "ksi_019f8646-d56d-7e60-9f9a-a8ecc4853bb4", "start_sec": 0, "end_sec": 5.6, "modalities": ["audio", "visual"], "transcription": "is clinically proven to erase wrinkles in just seven days, results guaranteed."},
+        {"rank": 5, "clip_id": "bs-maison-risky", "item_id": "ksi_019f8646-d575-7da3-b660-b37c89e2aea3", "start_sec": 0, "end_sec": 7.1, "modalities": ["visual"], "transcription": null},
+        {"rank": 6, "clip_id": "hook-pattern-interrupt", "item_id": "ksi_019f8646-d731-7fa2-b21c-367970446fda", "start_sec": 0, "end_sec": 9.2, "modalities": ["audio", "visual"], "transcription": null}
+      ]
+    }
+  ]
+}

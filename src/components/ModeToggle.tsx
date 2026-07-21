@@ -1,6 +1,6 @@
 import { Text, cn } from "@twelvelabs-io/react"
 import type { Workflow } from "../lib/types"
-import { workflows } from "../data/catalog"
+import { workflows } from "../data/library"
 
 interface ModeToggleProps {
   value: Workflow

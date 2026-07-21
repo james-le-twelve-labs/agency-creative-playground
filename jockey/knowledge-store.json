@@ -1,0 +1,28 @@
+{
+  "note": "Jockey knowledge store for the Cohort-2 'TwelveLabs for Agencies' demo. 20 clips ingested 2026-07-21 after account upgraded to Jockey Pro (500 GB). item_id = knowledge-store item; asset_id = backing asset.",
+  "knowledge_store_id": "ks_019f8639-77e0-76b0-aa7d-32fd2415b2ba",
+  "knowledge_store_name": "TwelveLabs for Agencies — Creative QC Library (Cohort 2 demo)",
+  "ingest_status": "ingesting",
+  "clips": {
+    "hook-pattern-interrupt": {"asset_id": "6a5fcd630ae0a94815c47948", "item_id": "ksi_019f8646-d731-7fa2-b21c-367970446fda"},
+    "hook-bold-claim": {"asset_id": "6a5fcd639fe22eee140bb3b8", "item_id": "ksi_019f8646-d729-7ce0-93a6-705d115df43e"},
+    "hook-relatable-problem": {"asset_id": "6a5fcd639fe22eee140bb3b7", "item_id": "ksi_019f8646-d585-75c1-aa3f-a637cd18a990"},
+    "hook-question": {"asset_id": "6a5fcd630ae0a94815c47947", "item_id": "ksi_019f8646-d589-7bc2-a521-95b43cbe2db4"},
+    "hook-statistic": {"asset_id": "6a5fcd6361a1d5feec04a4a2", "item_id": "ksi_019f8646-d59f-7e01-a14a-4eb457f539c8"},
+    "hook-weak-slow": {"asset_id": "6a5fcd640ae0a94815c47949", "item_id": "ksi_019f8646-d5cc-78a1-9a03-073496aba764"},
+    "hook-beauty-testimonial": {"asset_id": "6a5fcd6461a1d5feec04a4a3", "item_id": "ksi_019f8646-d566-7763-bb66-c1ccff411fa6"},
+    "hook-volt-energy": {"asset_id": "6a5fcd639fe22eee140bb3b9", "item_id": "ksi_019f8646-d571-76a3-8ff9-ad65ff3e2b16"},
+    "hook-volt-tired": {"asset_id": "6a5fcd649fe22eee140bb3ba", "item_id": "ksi_019f8646-d577-7253-90d9-2f4d7c399f67"},
+    "hook-fitness-testimonial": {"asset_id": "6a5fcd640ae0a94815c4794b", "item_id": "ksi_019f8646-d576-7991-90a3-b4059850c086"},
+    "hook-nimbus-surprise": {"asset_id": "6a5fcd649fe22eee140bb3bc", "item_id": "ksi_019f8646-d584-7870-a9f6-f915d1f1ded5"},
+    "hook-maison-street": {"asset_id": "6a5fcd640ae0a94815c4794a", "item_id": "ksi_019f8646-d58f-7883-94de-92665b256148"},
+    "bs-clean-disclosed": {"asset_id": "6a5fcd649fe22eee140bb3bb", "item_id": "ksi_019f8646-d56b-7580-bf6c-96bf13b3058c"},
+    "bs-missing-disclosure": {"asset_id": "6a5fcd6461a1d5feec04a4a4", "item_id": "ksi_019f8646-d566-72c1-9d4c-f2ed0c585377"},
+    "bs-unsubstantiated-claim": {"asset_id": "6a5fcd649fe22eee140bb3be", "item_id": "ksi_019f8646-d56d-7e60-9f9a-a8ecc4853bb4"},
+    "bs-off-brand": {"asset_id": "6a5fcd640ae0a94815c4794c", "item_id": "ksi_019f8646-d54b-71c2-90a3-ade544340a9d"},
+    "bs-vitalis-clean": {"asset_id": "6a5fcd640ae0a94815c4794d", "item_id": "ksi_019f8646-d578-7871-9d57-54b4ad3dc998"},
+    "bs-volt-missing-disclosure": {"asset_id": "6a5fcd649fe22eee140bb3bf", "item_id": "ksi_019f8646-d567-7210-ba70-6fd3b8d418e1"},
+    "bs-nimbus-clean": {"asset_id": "6a5fcd6561a1d5feec04a4a5", "item_id": "ksi_019f8646-d5a1-7a40-a174-463a42955f5a"},
+    "bs-maison-risky": {"asset_id": "6a5fcd659fe22eee140bb3c0", "item_id": "ksi_019f8646-d575-7da3-b660-b37c89e2aea3"}
+  }
+}

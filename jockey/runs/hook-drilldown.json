@@ -1,0 +1,14 @@
+{
+  "run": "hook-drilldown",
+  "tool": "jockey_query",
+  "mode": "grounded prose (multi-turn follow-up)",
+  "knowledge_store_id": "ks_019f8639-77e0-76b0-aa7d-32fd2415b2ba",
+  "session_id": "sess_019f864b-5202-7402-8f02-3e7b0392dd33",
+  "captured_at": "2026-07-21",
+  "display_prompt": "Which one would you fix first before we spend on it, and what's costing it the scroll-stop?",
+  "note": "Real multi-turn follow-up in the same session as the leaderboard. Jockey grounded the answer in a specific clip with an inline <vref> citation (id=ksi_019f8646-d5cc-78a1-9a03-073496aba764 = hook-weak-slow, 00:00-00:02) and returned a playable HLS source + thumbnail. Citation vref id matches the item_id in knowledge-store.json.",
+  "answer_text": "Fix first: Aria — clip_id `hook-weak-slow` [vref 00:00–00:02].\n\nWhat's costing it the scroll-stop: the opening is visually static and low-information — just a calm product-touch moment with no spoken line, no on-screen text, no tension, and no surprise, so there's nothing in the first 1–2 seconds that forces a thumb pause.\n\nOne-line change: Replace the passive product setup with a face-to-camera problem/claim in the first second — e.g. a direct line plus bold text that frames why this product matters immediately.",
+  "citations": [
+    {"clip_id": "hook-weak-slow", "item_id": "ksi_019f8646-d5cc-78a1-9a03-073496aba764", "start": "00:00", "end": "00:02", "hls_url": "https://deuqpmn4rs7j5.cloudfront.net/63f9601b8e079b9c96f4a52e/assets/6a5fcd640ae0a94815c47949/hlses/playlist.m3u8", "thumbnail_url": "https://deuqpmn4rs7j5.cloudfront.net/63f9601b8e079b9c96f4a52e/assets/6a5fcd640ae0a94815c47949/thumbnails/5.jpeg"}
+  ]
+}

@@ -52,6 +52,18 @@ const QUERIES = {
   "bs-unsubstantiated-claim": "woman taking vitamin supplement wellness",
   "bs-off-brand": "party nightclub people dancing",
   "bs-inappropriate": "extreme sport skateboard stunt fall",
+  // Cohort-2 Jockey expansion — varied raw material across the mock roster.
+  // Real hook_type / brand-safety verdicts come from Jockey on pre-run; relabel from there.
+  "hook-beauty-testimonial": "woman smiling talking to camera happy vertical",
+  "hook-volt-energy": "athlete intense gym workout training energy",
+  "hook-volt-tired": "tired sleepy man yawning desk morning",
+  "hook-fitness-testimonial": "man talking to camera after workout motivated gym",
+  "hook-nimbus-surprise": "young person shocked surprised reaction phone",
+  "hook-maison-street": "confident stylish woman walking city street fashion",
+  "bs-vitalis-clean": "person taking vitamins water calm kitchen morning",
+  "bs-volt-missing-disclosure": "fitness influencer holding drink recommending to camera",
+  "bs-nimbus-clean": "person playing mobile game phone smiling casual",
+  "bs-maison-risky": "dangerous rooftop stunt risky jump extreme",
 }
 
 const args = process.argv.slice(2)

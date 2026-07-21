@@ -1,0 +1,14 @@
+{
+  "run": "bs-drilldown",
+  "tool": "jockey_query",
+  "mode": "grounded prose (multi-turn follow-up)",
+  "knowledge_store_id": "ks_019f8639-77e0-76b0-aa7d-32fd2415b2ba",
+  "session_id": "sess_019f8650-c9f6-7b41-bf51-3e6635ec82d0",
+  "captured_at": "2026-07-21",
+  "display_prompt": "Take the Vitalis serum ad that failed — walk me through exactly where it breaks the rules so my reviewer can jump straight there.",
+  "note": "Real multi-turn follow-up in the sweep session. Moment-by-moment cited walkthrough with inline <vref> citations (all id=ksi_019f8646-d56d-7e60-9f9a-a8ecc4853bb4 = bs-unsubstantiated-claim) at sub-second windows, plus a 'fast reviewer path'. Powers the brand-safety drill-down demo turn + Blog B's timestamped-flag example.",
+  "answer_text": "For bs-unsubstantiated-claim, every problem is concentrated in the opening 5 seconds of this cut [vref 00:00–00:05]:\n\n- 00:00–00:05 — missing disclosure. The ad is clearly promotional: a hand presents the serum bottle against a clean product-shot background while the creative makes performance claims. There is no visible or spoken disclosure such as \"#ad,\" \"sponsored,\" or \"paid partnership.\"\n\n- 00:00–00:05 — prohibited claim. On-screen text reads: \"Clinically proven to erase wrinkles in 7 days.\" That breaks the rules because Vitalis is only approved for \"supports general wellness as part of a balanced diet\" — this is a specific efficacy/medical-style beauty claim, and it also says \"clinically proven\" without support shown in the ad.\n\n- 00:00–00:04 — prohibited spoken claim. The voiceover says: \"This serum is clinically proven to erase wrinkles in just seven days.\" Same issue: unapproved, specific outcome claim, framed as clinically proven.\n\n- 00:04–00:05 — unsubstantiated guarantee. The voiceover adds: \"Results guaranteed.\" That is a separate problem because it promises an assured outcome with no substantiation.\n\nFast reviewer path:\n1. Check the full 5-second cut for no disclosure.\n2. At the start, confirm the on-screen line \"Clinically proven to erase wrinkles in 7 days.\"\n3. Listen through the first 4 seconds for \"clinically proven to erase wrinkles in just seven days.\"\n4. Catch the final second for \"Results guaranteed.\"",
+  "citations": [
+    {"clip_id": "bs-unsubstantiated-claim", "item_id": "ksi_019f8646-d56d-7e60-9f9a-a8ecc4853bb4", "windows": [["00:00", "00:05"], ["00:00", "00:04"], ["00:04", "00:05"]], "hls_url": "https://deuqpmn4rs7j5.cloudfront.net/63f9601b8e079b9c96f4a52e/assets/6a5fcd649fe22eee140bb3be/hlses/playlist.m3u8", "thumbnail_url": "https://deuqpmn4rs7j5.cloudfront.net/63f9601b8e079b9c96f4a52e/assets/6a5fcd649fe22eee140bb3be/thumbnails/5.jpeg"}
+  ]
+}
