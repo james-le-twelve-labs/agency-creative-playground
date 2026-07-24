@@ -6,6 +6,9 @@ import { BrandSafetyReview } from "./BrandSafetyReview"
 interface ChatThreadProps {
   turns: Turn[]
   onCite: (clipId: string, start: number) => void
+  // Embedded on the landing page, the "You" role label is dropped (the page's
+  // own copy frames the demo). Standalone keeps it for legibility.
+  hideUserLabel?: boolean
 }
 
 function CitationChips({ citations, onCite }: { citations: Citation[]; onCite: ChatThreadProps["onCite"] }) {
@@ -36,16 +39,18 @@ function Prose({ text }: { text: string }) {
   )
 }
 
-export function ChatThread({ turns, onCite }: ChatThreadProps) {
+export function ChatThread({ turns, onCite, hideUserLabel }: ChatThreadProps) {
   return (
     <div className="flex flex-col gap-4">
       {turns.map((turn, i) => {
         if (turn.role === "user") {
           return (
             <div key={i} className="flex flex-col items-end gap-1">
-              <Text variant="mono-paragraph-small" className="text-foreground-subtle">
-                You
-              </Text>
+              {!hideUserLabel && (
+                <Text variant="mono-paragraph-small" className="text-foreground-subtle">
+                  You
+                </Text>
+              )}
               <div className="max-w-[85%] rounded-tlds-3 bg-surface-secondary px-3 py-2">
                 <Text variant="paragraph-small">{turn.text}</Text>
               </div>
